@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <rect width="1200" height="900" fill="#121212"/>
+  <defs>
+    <pattern id="dots" width="48" height="48" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="2" fill="#262626"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="900" fill="url(#dots)"/>
+  <!-- vault door behind window -->
+  <g fill="none" stroke="#2e2e2e" stroke-width="5">
+    <circle cx="600" cy="450" r="360"/>
+    <circle cx="600" cy="450" r="318" stroke-dasharray="2 14" stroke-linecap="round"/>
+  </g>
+  <g fill="#34d399">
+    <circle cx="600" cy="90" r="7"/><circle cx="240" cy="450" r="7"/>
+    <circle cx="960" cy="450" r="7"/><circle cx="600" cy="810" r="7"/>
+  </g>
+  <!-- app window -->
+  <rect x="285" y="185" width="630" height="530" rx="26" fill="#171717" stroke="#f5f5f2" stroke-width="6"/>
+  <line x1="285" y1="252" x2="915" y2="252" stroke="#404040" stroke-width="3"/>
+  <circle cx="328" cy="219" r="9" fill="#525252"/><circle cx="360" cy="219" r="9" fill="#525252"/>
+  <circle cx="392" cy="219" r="9" fill="#34d399"/>
+  <!-- sidebar: knowledge base -->
+  <line x1="472" y1="252" x2="472" y2="715" stroke="#404040" stroke-width="3"/>
+  <g fill="none" stroke="#f5f5f2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M322 300 h26 l16 16 v40 h-42 z"/><path d="M348 300 v16 h16"/>
+    <path d="M322 398 h26 l16 16 v40 h-42 z"/><path d="M348 398 v16 h16"/>
+    <path d="M322 496 h26 l16 16 v40 h-42 z"/><path d="M348 496 v16 h16"/>
+  </g>
+  <g stroke="#737373" stroke-width="6" stroke-linecap="round">
+    <line x1="382" y1="314" x2="438" y2="314"/><line x1="382" y1="336" x2="420" y2="336"/>
+    <line x1="382" y1="412" x2="438" y2="412"/><line x1="382" y1="434" x2="420" y2="434"/>
+    <line x1="382" y1="510" x2="438" y2="510"/><line x1="382" y1="532" x2="420" y2="532"/>
+  </g>
+  <rect x="308" y="610" width="140" height="62" rx="14" fill="none" stroke="#34d399" stroke-width="4"/>
+  <g fill="none" stroke="#34d399" stroke-width="5" stroke-linecap="round">
+    <rect x="362" y="638" width="32" height="24" rx="5"/>
+    <path d="M369 638 v-7 a9 9 0 0 1 18 0 v7"/>
+  </g>
+  <!-- main: question -->
+  <rect x="512" y="292" width="330" height="74" rx="20" fill="#262626"/>
+  <g stroke="#d4d4d4" stroke-width="7" stroke-linecap="round">
+    <line x1="544" y1="320" x2="770" y2="320"/>
+    <line x1="544" y1="344" x2="690" y2="344"/>
+  </g>
+  <!-- retrieved chunks -->
+  <g fill="none" stroke="#525252" stroke-width="3" stroke-dasharray="4 8">
+    <path d="M600 366 v34 M700 366 v34 M800 366 v34"/>
+  </g>
+  <g>
+    <rect x="512" y="404" width="104" height="86" rx="14" fill="#1c1c1c" stroke="#404040" stroke-width="3"/>
+    <rect x="632" y="404" width="104" height="86" rx="14" fill="#1c1c1c" stroke="#34d399" stroke-width="3"/>
+    <rect x="752" y="404" width="104" height="86" rx="14" fill="#1c1c1c" stroke="#404040" stroke-width="3"/>
+  </g>
+  <g stroke="#a3a3a3" stroke-width="6" stroke-linecap="round">
+    <line x1="534" y1="432" x2="594" y2="432"/><line x1="534" y1="456" x2="574" y2="456"/>
+    <line x1="654" y1="432" x2="714" y2="432"/><line x1="654" y1="456" x2="694" y2="456"/>
+    <line x1="774" y1="432" x2="834" y2="432"/><line x1="774" y1="456" x2="814" y2="456"/>
+  </g>
+  <!-- answer -->
+  <path d="M684 490 v30" stroke="#525252" stroke-width="3" stroke-dasharray="4 8"/>
+  <rect x="512" y="524" width="372" height="104" rx="20" fill="none" stroke="#f5f5f2" stroke-width="5"/>
+  <path d="M548 548 l5 14 14 5 -14 5 -5 14 -5 -14 -14 -5 14 -5 z" fill="none" stroke="#34d399" stroke-width="4" stroke-linejoin="round"/>
+  <g stroke="#d4d4d4" stroke-width="7" stroke-linecap="round">
+    <line x1="592" y1="556" x2="848" y2="556"/>
+    <line x1="592" y1="584" x2="800" y2="584"/>
+    <line x1="548" y1="608" x2="720" y2="608" stroke="#737373"/>
+  </g>
+  <!-- search bar -->
+  <rect x="512" y="652" width="372" height="40" rx="20" fill="#262626"/>
+  <circle cx="544" cy="672" r="10" fill="none" stroke="#f5f5f2" stroke-width="4"/>
+  <line x1="551" y1="679" x2="560" y2="688" stroke="#f5f5f2" stroke-width="4" stroke-linecap="round"/>
+  <line x1="580" y1="672" x2="720" y2="672" stroke="#737373" stroke-width="6" stroke-linecap="round"/>
+  <!-- floating chips -->
+  <g fill="#171717" stroke="#404040" stroke-width="2">
+    <circle cx="205" cy="215" r="56"/><circle cx="995" cy="215" r="56"/>
+    <circle cx="205" cy="685" r="56"/><circle cx="995" cy="685" r="56"/>
+  </g>
+  <g fill="none" stroke="#f5f5f2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- brain -->
+    <path d="M205 178 a24 24 0 0 0 -24 24 a20 20 0 0 0 -8 38 a22 22 0 0 0 32 14 z"/>
+    <path d="M205 178 a24 24 0 0 1 24 24 a20 20 0 0 1 8 38 a22 22 0 0 1 -32 14 z"/>
+    <line x1="205" y1="178" x2="205" y2="254" stroke="#34d399"/>
+    <!-- database -->
+    <ellipse cx="995" cy="192" rx="30" ry="12"/>
+    <path d="M965 192 v46 c0 7 13 12 30 12 s30 -5 30 -12 v-46"/>
+    <path d="M965 215 c0 7 13 12 30 12 s30 -5 30 -12" stroke="#a3a3a3"/>
+    <!-- network -->
+    <circle cx="180" cy="708" r="9"/><circle cx="230" cy="708" r="9"/><circle cx="205" cy="660" r="9"/>
+    <path d="M188 702 L198 668 M222 702 L212 668 M189 708 h32" stroke="#a3a3a3" stroke-width="4"/>
+    <!-- shield check -->
+    <path d="M995 648 l34 12 v26 c0 24 -15 38 -34 48 c-19 -10 -34 -24 -34 -48 v-26 z"/>
+    <path d="M980 688 l11 11 20 -22" stroke="#34d399"/>
+  </g>
+</svg>
