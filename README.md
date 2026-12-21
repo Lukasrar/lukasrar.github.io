@@ -40,8 +40,8 @@ One-time repository setup: in **Settings → Pages**, set the source to
 
 ## Notes
 
-- `public/resume.pdf` (English, linked from `/en/`) and
-  `public/curriculo.pdf` (Português, linked from `/pt/`) are the downloadable
+- `public/lukas-ribeiro-senior-software-engineer-resume.pdf` (English, linked from `/en/`) and
+  `public/lukas-ribeiro-curriculo-pt.pdf` (Português, linked from `/pt/`) are the downloadable
   resumes. Both are binaries: if the code is pushed through a text-only
   snapshot, upload both PDFs manually via the GitHub web UI
   (`public/` → Add file → Upload files) or the resume buttons will 404.

@@ -27,13 +27,6 @@ export function Hero({ locale }: { locale: Locale }) {
       />
 
       <div className="relative mx-auto w-full max-w-7xl px-5 pt-36 pb-20 sm:px-8 sm:pt-44 lg:px-12 lg:pb-28">
-        <Reveal>
-          <p className="flex items-center gap-3 font-mono text-xs tracking-[0.25em] text-muted uppercase">
-            <span className="inline-block size-2 shrink-0 rounded-full bg-emerald-400" aria-hidden="true" />
-            {copy.eyebrow}
-          </p>
-        </Reveal>
-
         <Reveal delay={0.08}>
           <h1 className="mt-8 max-w-5xl text-[2.9rem] leading-[0.98] font-semibold tracking-[-0.03em] text-balance sm:text-7xl lg:text-[6.5rem]">
             {copy.title}

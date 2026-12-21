@@ -26,9 +26,6 @@ export default function RootPage() {
   return (
     <main className="flex min-h-svh flex-col items-center justify-center px-5 text-center">
       <script dangerouslySetInnerHTML={{ __html: redirectScript }} />
-      <p className="font-mono text-xs tracking-[0.25em] text-muted uppercase">
-        Lukas Ribeiro — Senior Software Engineer
-      </p>
       <h1 className="mt-6 max-w-2xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
         Building digital experiences that scale.
       </h1>

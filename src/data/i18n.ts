@@ -20,8 +20,8 @@ export const ogLocale: Record<Locale, string> = {
 
 /** Resume file per locale (both are binaries — see README deploy notes). */
 export const resumeHref: Record<Locale, string> = {
-  en: "/resume.pdf",
-  pt: "/curriculo.pdf",
+  en: "/lukas-ribeiro-senior-software-engineer-resume.pdf",
+  pt: "/lukas-ribeiro-curriculo-pt.pdf",
 };
 
 const en = {
@@ -44,7 +44,6 @@ const en = {
     language: "Language",
   },
   hero: {
-    eyebrow: "Lukas Ribeiro — Senior Software Engineer",
     title: "Building digital experiences that scale.",
     intro:
       "Frontend-heavy fullstack engineer with 7 years building scalable web applications — React, TypeScript, and Next.js at the center, Node.js and NestJS on the backend, and a growing practice in AI-powered products. Healthcare, martech, and SaaS, with teams across the Americas.",
@@ -119,7 +118,8 @@ const en = {
   },
   footer: {
     tagline: "Senior Software Engineer — frontend-heavy fullstack.",
-    locationLine: "Uberlândia, Brazil · BRT (UTC-3) · Open to international remote roles.",
+    locationLine:
+      "Uberlândia, Brazil · BRT (UTC-3) · Open to international remote roles.",
     linkedinAria: "Lukas Ribeiro on LinkedIn",
     githubAria: "Lukas Ribeiro on GitHub",
     backToTop: "Back to top",
@@ -149,7 +149,6 @@ const pt: Dictionary = {
     language: "Idioma",
   },
   hero: {
-    eyebrow: "Lukas Ribeiro — Engenheiro de Software Sênior",
     title: "Construindo experiências digitais que escalam.",
     intro:
       "Engenheiro fullstack com foco em frontend e 7 anos construindo aplicações web escaláveis — React, TypeScript e Next.js no centro, Node.js e NestJS no backend e uma atuação crescente em produtos com IA. Saúde, martech e SaaS, com times em toda a América.",
@@ -162,7 +161,10 @@ const pt: Dictionary = {
       { label: "Cargo", value: "Engenheiro de Software Sênior" },
       { label: "Foco", value: "Fullstack com foco em frontend · IA" },
       { label: "Base", value: "Brasil — BRT (UTC-3)" },
-      { label: "Disponibilidade", value: "Aberto a vagas remotas internacionais" },
+      {
+        label: "Disponibilidade",
+        value: "Aberto a vagas remotas internacionais",
+      },
     ],
   },
   impact: {
@@ -224,7 +226,8 @@ const pt: Dictionary = {
   },
   footer: {
     tagline: "Engenheiro de Software Sênior — fullstack com foco em frontend.",
-    locationLine: "Uberlândia, Brasil · BRT (UTC-3) · Aberto a vagas remotas internacionais.",
+    locationLine:
+      "Uberlândia, Brasil · BRT (UTC-3) · Aberto a vagas remotas internacionais.",
     linkedinAria: "Lukas Ribeiro no LinkedIn",
     githubAria: "Lukas Ribeiro no GitHub",
     backToTop: "Voltar ao topo",
