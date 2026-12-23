@@ -7,6 +7,7 @@ import { Expertise } from "@/components/sections/Expertise";
 import { Hero } from "@/components/sections/Hero";
 import { Impact } from "@/components/sections/Impact";
 import { Projects } from "@/components/sections/Projects";
+import { Skills } from "@/components/sections/Skills";
 import { dictionaries, isLocale, ogLocale } from "@/data/i18n";
 import { site } from "@/data/site";
 
@@ -72,6 +73,7 @@ export default async function LocaleHomePage({
       <About locale={locale} />
       <Experience locale={locale} />
       <Projects locale={locale} />
+      <Skills locale={locale} />
       <Expertise locale={locale} />
       <Contact locale={locale} />
     </>

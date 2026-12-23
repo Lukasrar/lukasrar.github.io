@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import type { ReactNode } from "react";
 import { dictionaries } from "@/data/i18n";
 import { site } from "@/data/site";
@@ -85,6 +86,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>
         </noscript>
         {children}
+        {/* Cloudflare Web Analytics — cookieless visit counts. */}
+        <Script
+          type="module"
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "ed5a252d9142479f9da1e371da0a26c5"}'
+          strategy="afterInteractive"
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}

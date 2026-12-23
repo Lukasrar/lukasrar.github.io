@@ -21,11 +21,11 @@ export const experience: Record<Locale, ExperienceEntry[]> = {
       summary:
         "Building independent software products end to end — from product design and architecture to deployment — and writing about frontend architecture, full-stack development, and AI-assisted engineering.",
       highlights: [
-        "MyndVault, a local-first AI knowledge platform built end to end with Vue.js and TypeScript on the frontend and Python, FastAPI, and SQLite on the backend, with RAG pipelines, vector search, and agent workflows via LangChain, LangGraph, and MCP.",
+        "MyndVault, a local-first AI knowledge platform built end to end with Vue.js and TypeScript on the frontend and Python, FastAPI, and SQLite on the backend, with RAG pipelines, vector search with ChromaDB, and agent workflows via LangChain, LangGraph, and MCP.",
         "fyndmypet, a free, non-profit QR pet-recovery platform designed, built, and deployed in production — React and Tailwind on the frontend, NestJS and MongoDB on the backend.",
         "Technical writing on LinkedIn, Medium, and DEV.to.",
       ],
-      technologies: ["Vue.js", "React", "TypeScript", "NestJS", "FastAPI", "LangChain", "RAG", "MongoDB"],
+      technologies: ["Vue.js", "React", "TypeScript", "NestJS", "FastAPI", "LangChain", "RAG", "ChromaDB", "MongoDB"],
       featured: true,
     },
     {
@@ -72,11 +72,11 @@ export const experience: Record<Locale, ExperienceEntry[]> = {
       summary:
         "Construindo produtos de software independentes de ponta a ponta — do desenho do produto e da arquitetura até o deploy — e escrevendo sobre arquitetura frontend, desenvolvimento full-stack e engenharia assistida por IA.",
       highlights: [
-        "MyndVault, plataforma local-first de conhecimento com IA construída de ponta a ponta com Vue.js e TypeScript no frontend e Python, FastAPI e SQLite no backend, com pipelines de RAG, busca vetorial e workflows com agentes via LangChain, LangGraph e MCP.",
+        "MyndVault, plataforma local-first de conhecimento com IA construída de ponta a ponta com Vue.js e TypeScript no frontend e Python, FastAPI e SQLite no backend, com pipelines de RAG, busca vetorial com ChromaDB e workflows com agentes via LangChain, LangGraph e MCP.",
         "fyndmypet, plataforma gratuita e sem fins lucrativos de recuperação de pets por QR, desenhada, construída e em produção — React e Tailwind no frontend, NestJS e MongoDB no backend.",
         "Escrita técnica no LinkedIn, Medium e DEV.to.",
       ],
-      technologies: ["Vue.js", "React", "TypeScript", "NestJS", "FastAPI", "LangChain", "RAG", "MongoDB"],
+      technologies: ["Vue.js", "React", "TypeScript", "NestJS", "FastAPI", "LangChain", "RAG", "ChromaDB", "MongoDB"],
       featured: true,
     },
     {

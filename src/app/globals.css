@@ -1,13 +1,15 @@
 @import "tailwindcss";
 
 @theme {
-  /* Dark premium theme (inverted from the original light editorial scheme). */
-  --color-canvas: #0a0a0a;
-  --color-panel: #121212;
-  --color-panel-soft: #1c1c1c;
+  /* Dark editorial canvas + mono texture, one accent color. */
+  --color-canvas: #070708;
+  --color-panel: #101012;
+  --color-panel-soft: #17171a;
   --color-ink: #f5f5f2;
   --color-muted: #a8a8a3;
-  --color-line: #262626;
+  --color-line: #26262a;
+
+  --color-accent: #f97316;
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
@@ -18,7 +20,7 @@
 }
 
 html {
-  scroll-padding-top: 5.5rem;
+  scroll-padding-top: 6.5rem;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -37,17 +39,16 @@ body {
 }
 
 ::selection {
-  background-color: var(--color-ink);
+  background: var(--color-accent);
   color: var(--color-canvas);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-ink);
+  outline: 2px solid var(--color-accent);
   outline-offset: 3px;
   border-radius: 2px;
 }
 
-/* Subtle dark scrollbar to match the theme. */
 ::-webkit-scrollbar {
   width: 10px;
 }
@@ -55,15 +56,19 @@ body {
   background: var(--color-canvas);
 }
 ::-webkit-scrollbar-thumb {
-  background: #2e2e2e;
+  background: #2e2e33;
   border-radius: 8px;
   border: 2px solid var(--color-canvas);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #3d3d3d;
+  background: #3d3d44;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
   *,
   *::before,
   *::after {
