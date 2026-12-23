@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 @theme {
-  /* Dark premium theme (inverted from the original light editorial scheme). */
-  --color-canvas: #0a0a0a;
-  --color-panel: #121212;
-  --color-panel-soft: #1c1c1c;
+  /* Dark editorial canvas + spectrum glow (Antigravity) + mono texture (ganeko). */
+  --color-canvas: #070708;
+  --color-panel: #101012;
+  --color-panel-soft: #17171a;
   --color-ink: #f5f5f2;
   --color-muted: #a8a8a3;
-  --color-line: #262626;
+  --color-line: #26262a;
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
@@ -15,10 +15,18 @@
 
 :root {
   color-scheme: dark;
+  --spectrum: linear-gradient(
+    100deg,
+    #4285f4 0%,
+    #9b72cb 32%,
+    #d96570 58%,
+    #f9ab78 82%,
+    #fdd663 100%
+  );
 }
 
 html {
-  scroll-padding-top: 5.5rem;
+  scroll-padding-top: 6.5rem;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -37,17 +45,16 @@ body {
 }
 
 ::selection {
-  background-color: var(--color-ink);
-  color: var(--color-canvas);
+  background: #9b72cb;
+  color: #fff;
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-ink);
+  outline: 2px solid #9b72cb;
   outline-offset: 3px;
   border-radius: 2px;
 }
 
-/* Subtle dark scrollbar to match the theme. */
 ::-webkit-scrollbar {
   width: 10px;
 }
@@ -55,12 +62,122 @@ body {
   background: var(--color-canvas);
 }
 ::-webkit-scrollbar-thumb {
-  background: #2e2e2e;
+  background: #2e2e33;
   border-radius: 8px;
   border: 2px solid var(--color-canvas);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #3d3d3d;
+  background: #3d3d44;
+}
+
+/* --- Spectrum helpers --------------------------------------------------- */
+
+.spectrum-text {
+  background: var(--spectrum);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.spectrum-bg {
+  background: var(--spectrum);
+}
+
+.spectrum-line {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #4285f4 18%,
+    #9b72cb 42%,
+    #d96570 64%,
+    #f9ab78 84%,
+    transparent
+  );
+}
+
+/* Card with a spectrum edge that lights up on hover (border ring only). */
+.glow-card {
+  position: relative;
+}
+.glow-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: var(--spectrum);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+}
+.glow-card:hover::before {
+  opacity: 0.9;
+}
+
+.wordmark-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(245 245 242 / 0.22);
+}
+
+/* --- Marquee ------------------------------------------------------------ */
+
+@keyframes marquee-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-x var(--marquee-duration, 36s) linear infinite;
+}
+.marquee-reverse {
+  animation-direction: reverse;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* --- Ambient float for hero parallax chips ------------------------------ */
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(-6px);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+.float-slow {
+  animation: float-y 7s ease-in-out infinite;
+}
+
+/* --- Starfield for the contact card ------------------------------------- */
+
+.starfield {
+  background-image:
+    radial-gradient(1px 1px at 12% 22%, rgb(255 255 255 / 0.8), transparent 60%),
+    radial-gradient(1.5px 1.5px at 78% 14%, rgb(255 255 255 / 0.7), transparent 60%),
+    radial-gradient(1px 1px at 34% 68%, rgb(255 255 255 / 0.55), transparent 60%),
+    radial-gradient(1px 1px at 58% 38%, rgb(255 255 255 / 0.75), transparent 60%),
+    radial-gradient(1.5px 1.5px at 88% 72%, rgb(255 255 255 / 0.6), transparent 60%),
+    radial-gradient(1px 1px at 22% 86%, rgb(255 255 255 / 0.5), transparent 60%),
+    radial-gradient(1px 1px at 66% 90%, rgb(255 255 255 / 0.65), transparent 60%),
+    radial-gradient(1px 1px at 45% 12%, rgb(255 255 255 / 0.5), transparent 60%);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -70,5 +187,8 @@ body {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  .marquee-track {
+    animation: none !important;
   }
 }
