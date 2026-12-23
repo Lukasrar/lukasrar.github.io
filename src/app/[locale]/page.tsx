@@ -41,7 +41,7 @@ export async function generateMetadata({
       description,
       images: [
         {
-          url: `${site.url}/opengraph-image`,
+          url: `${site.url}/og.png`,
           width: 1200,
           height: 630,
           alt: "Lukas Ribeiro — Senior Software Engineer",
@@ -52,7 +52,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: [`${site.url}/opengraph-image`],
+      images: [`${site.url}/og.png`],
     },
   };
 }
