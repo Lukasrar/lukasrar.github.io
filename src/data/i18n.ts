@@ -36,6 +36,7 @@ const en = {
     about: "About",
     experience: "Experience",
     projects: "Projects",
+    skills: "Skills",
     contact: "Contact",
     resume: "Resume",
     downloadResume: "Download resume",
@@ -46,18 +47,12 @@ const en = {
   hero: {
     title: "Building digital experiences that scale.",
     intro:
-      "Frontend-heavy fullstack engineer with 7 years building scalable web applications — React, TypeScript, and Next.js at the center, Node.js and NestJS on the backend, and a growing practice in AI-powered products. Healthcare, martech, and SaaS, with teams across the Americas.",
+      "Frontend-heavy fullstack engineer with 7 years building scalable web applications, with a growing practice in AI-powered products. Healthcare, martech, and SaaS, with teams across the Americas. Open to international remote roles.",
     getInTouch: "Get in touch",
+    photoAlt: "Lukas Ribeiro smiling, with Big Ben in the background",
     resume: "Resume",
     linkedinAria: "Lukas Ribeiro on LinkedIn",
     githubAria: "Lukas Ribeiro on GitHub",
-    scroll: "Scroll",
-    metadata: [
-      { label: "Role", value: "Senior Software Engineer" },
-      { label: "Focus", value: "Frontend-heavy fullstack · AI" },
-      { label: "Based in", value: "Brazil — BRT (UTC-3)" },
-      { label: "Availability", value: "Open to international remote" },
-    ],
   },
   impact: {
     eyebrow: "Impact",
@@ -71,7 +66,7 @@ const en = {
     title: "Frontend depth, end-to-end ownership.",
     paragraphs: [
       "I am a Senior Software Engineer who has spent seven years building products where the interface is only the visible part of the work: a prescription ecosystem used by hospitals and pharmacies across Brazil, and a conversational commerce platform running campaigns for hundreds of companies in more than forty countries.",
-      "My strength is frontend architecture — React, TypeScript, Next.js, micro-frontends, and design systems that keep large codebases coherent. Over the last years I have deliberately expanded into backend ownership with Node.js and NestJS, Go, and Python, so a feature can be delivered whole: from the UI, through the API, to production.",
+      "My strength is frontend architecture: micro-frontends and design systems that keep large codebases coherent. Over the last years I have deliberately expanded into backend ownership so a feature can be delivered whole: from the UI, through the API, to production.",
       "Lately that includes AI engineering in earnest: RAG pipelines, agent workflows, and AI-assisted development tooling adopted by whole engineering organizations. I care about production care — thinking through end-to-end risk so no client, patient, or user suffers something broken.",
     ],
     facts: [
@@ -94,16 +89,13 @@ const en = {
       "Independent products where I own everything — product, architecture, backend, frontend, and deployment.",
     viewOnGithub: "View on GitHub",
     visitProject: "Visit project",
-    visualAria: {
-      knowledgeGraph: (title: string) =>
-        `Abstract knowledge graph illustration for ${title}`,
-      qrTag: (title: string) => `Abstract QR tag illustration for ${title}`,
-    },
-    visualText: {
-      knowledge: "LOCAL-FIRST · RAG · AGENTS",
-      qrTag: "QR TAGS · WHATSAPP · LIVE",
-      scan: "SCAN TO HELP",
-    },
+  },
+  skills: {
+    eyebrow: "Skills",
+    title: "Skills I build for AI agents.",
+    intro:
+      "Small open-source skills for coding agents such as Claude Code, one job each. This list comes straight from the repository.",
+    viewRepo: "View repository",
   },
   expertise: {
     eyebrow: "Expertise",
@@ -141,6 +133,7 @@ const pt: Dictionary = {
     about: "Sobre",
     experience: "Experiência",
     projects: "Projetos",
+    skills: "Skills",
     contact: "Contato",
     resume: "Currículo",
     downloadResume: "Baixar currículo",
@@ -151,21 +144,12 @@ const pt: Dictionary = {
   hero: {
     title: "Construindo experiências digitais que escalam.",
     intro:
-      "Engenheiro fullstack com foco em frontend e 7 anos construindo aplicações web escaláveis — React, TypeScript e Next.js no centro, Node.js e NestJS no backend e uma atuação crescente em produtos com IA. Saúde, martech e SaaS, com times em toda a América.",
+      "Engenheiro fullstack com foco em frontend e 7 anos construindo aplicações web escaláveis, com uma atuação crescente em produtos com IA. Saúde, martech e SaaS, com times em toda a América. Aberto a vagas remotas internacionais.",
     getInTouch: "Fale comigo",
+    photoAlt: "Lukas Ribeiro sorrindo, com o Big Ben ao fundo",
     resume: "Currículo",
     linkedinAria: "Lukas Ribeiro no LinkedIn",
     githubAria: "Lukas Ribeiro no GitHub",
-    scroll: "Desça",
-    metadata: [
-      { label: "Cargo", value: "Engenheiro de Software Sênior" },
-      { label: "Foco", value: "Fullstack com foco em frontend · IA" },
-      { label: "Base", value: "Brasil — BRT (UTC-3)" },
-      {
-        label: "Disponibilidade",
-        value: "Aberto a vagas remotas internacionais",
-      },
-    ],
   },
   impact: {
     eyebrow: "Impacto",
@@ -179,7 +163,7 @@ const pt: Dictionary = {
     title: "Profundidade em frontend, responsabilidade de ponta a ponta.",
     paragraphs: [
       "Sou Engenheiro de Software Sênior e passei sete anos construindo produtos em que a interface é só a parte visível do trabalho: um ecossistema de prescrição digital usado por hospitais e farmácias em todo o Brasil e uma plataforma de comércio conversacional que roda campanhas para centenas de empresas em mais de quarenta países.",
-      "Meu forte é arquitetura frontend — React, TypeScript, Next.js, micro-frontends e design systems que mantêm codebases grandes coerentes. Nos últimos anos, expandi de forma deliberada para o backend com Node.js e NestJS, Go e Python, para entregar a funcionalidade inteira: da interface, passando pela API, até produção.",
+      "Meu forte é arquitetura frontend: micro-frontends e design systems que mantêm codebases grandes coerentes. Nos últimos anos, expandi de forma deliberada para o backend, para entregar a funcionalidade inteira: da interface, passando pela API, até produção.",
       "Ultimamente isso inclui engenharia de IA pra valer: pipelines de RAG, workflows com agentes e ferramentas de desenvolvimento assistido por IA adotadas por organizações de engenharia inteiras. Eu me importo com cuidado em produção — pensar no risco de ponta a ponta para que nenhum cliente, paciente ou usuário sofra com algo quebrado.",
     ],
     facts: [
@@ -202,16 +186,13 @@ const pt: Dictionary = {
       "Produtos independentes em que eu cuido de tudo — produto, arquitetura, backend, frontend e deploy.",
     viewOnGithub: "Ver no GitHub",
     visitProject: "Visitar projeto",
-    visualAria: {
-      knowledgeGraph: (title: string) =>
-        `Ilustração abstrata de grafo de conhecimento do ${title}`,
-      qrTag: (title: string) => `Ilustração abstrata de tag QR do ${title}`,
-    },
-    visualText: {
-      knowledge: "LOCAL-FIRST · RAG · AGENTES",
-      qrTag: "QR TAGS · WHATSAPP · NO AR",
-      scan: "ESCANEIE PARA AJUDAR",
-    },
+  },
+  skills: {
+    eyebrow: "Skills",
+    title: "Skills que eu crio para agentes de IA.",
+    intro:
+      "Skills pequenas e open source para agentes de código como o Claude Code, cada uma com uma função. A lista vem direto do repositório.",
+    viewRepo: "Ver repositório",
   },
   expertise: {
     eyebrow: "Expertise",

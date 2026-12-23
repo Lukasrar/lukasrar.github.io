@@ -24,14 +24,14 @@ export function Experience({ locale }: { locale: Locale }) {
   return (
     <section id="experience" className="border-t border-line">
       <div className="mx-auto w-full max-w-7xl px-5 py-24 sm:px-8 sm:py-32 lg:px-12">
-        <SectionHeading index="03" eyebrow={copy.eyebrow} title={copy.title} />
+        <SectionHeading eyebrow={copy.eyebrow} title={copy.title} />
 
         <div ref={listRef} className="relative mt-16 pl-8 sm:pl-12">
-          {/* Rail + spectrum progress line that draws as you scroll */}
+          {/* Rail + progress line that draws as you scroll */}
           <div aria-hidden="true" className="absolute top-0 bottom-0 left-0 w-px bg-line" />
           <motion.div
             aria-hidden="true"
-            className="spectrum-bg absolute top-0 bottom-0 left-0 w-[2px] origin-top rounded-full"
+            className="bg-accent absolute top-0 bottom-0 left-0 w-[2px] origin-top rounded-full"
             style={{ scaleY: reduceMotion ? 1 : lineScale }}
           />
 
@@ -43,7 +43,7 @@ export function Experience({ locale }: { locale: Locale }) {
               {/* Node on the rail */}
               <span
                 aria-hidden="true"
-                className="spectrum-bg absolute top-16 -left-8 size-2.5 -translate-x-1/2 rounded-full ring-4 ring-canvas first:top-4 sm:-left-12"
+                className="bg-accent absolute top-16 -left-8 size-2.5 -translate-x-1/2 rounded-full ring-4 ring-canvas first:top-4 sm:-left-12"
               />
               <div className="lg:col-span-4">
                 <div className="lg:sticky lg:top-32">
@@ -60,7 +60,7 @@ export function Experience({ locale }: { locale: Locale }) {
                       {entry.technologies.map((tech) => (
                         <li
                           key={tech}
-                          className="rounded-full border border-line px-2.5 py-1 font-mono text-[0.68rem] text-muted transition-colors hover:border-ink/40 hover:text-ink"
+                          className="rounded-full border border-line px-2.5 py-1 font-mono text-[0.68rem] text-muted"
                         >
                           {tech}
                         </li>
@@ -74,10 +74,10 @@ export function Experience({ locale }: { locale: Locale }) {
                 <p className="text-lg leading-relaxed text-muted">{entry.summary}</p>
                 <ul className="mt-8 space-y-4">
                   {entry.highlights.map((highlight) => (
-                      <li key={highlight} className="group flex gap-4 leading-relaxed">
+                      <li key={highlight} className="flex gap-4 leading-relaxed">
                         <span
                           aria-hidden="true"
-                          className="mt-[0.65rem] h-px w-6 shrink-0 bg-ink/40 transition-all duration-300 group-hover:w-10 group-hover:bg-[#9b72cb]"
+                          className="mt-[0.65rem] h-px w-6 shrink-0 bg-ink/40"
                         />
                         <span>{highlight}</span>
                       </li>
@@ -92,7 +92,7 @@ export function Experience({ locale }: { locale: Locale }) {
               {earlierExperience[locale].map((role) => (
                 <article
                   key={role.company}
-                  className="glow-card rounded-[1.75rem] border border-line bg-panel/70 p-7 transition-transform duration-300 hover:-translate-y-1"
+                  className="rounded-[1.75rem] border border-line bg-panel/70 p-7"
                 >
                   <p className="font-mono text-xs tracking-[0.22em] text-muted uppercase">
                     {role.period}

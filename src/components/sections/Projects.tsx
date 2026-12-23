@@ -8,7 +8,6 @@ import {
   useScroll,
   useSpring,
   useTransform,
-  type MotionValue,
 } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { GithubIcon } from "@/components/ui/icons";
@@ -17,38 +16,15 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { dictionaries, type Dictionary, type Locale } from "@/data/i18n";
 import { projects, type Project } from "@/data/projects";
 
-/** Iconography scenes drawn as SVG — literal product flows, no invented screenshots. */
-function ProjectVisual({
-  visual,
-  title,
-  copy,
-  progress,
-}: {
-  visual: Project["visual"];
-  title: string;
-  copy: Dictionary["projects"];
-  progress?: MotionValue<number>;
-}) {
-  const src = visual === "knowledge-graph" ? "/projects/myndvault.svg" : "/projects/fyndmypet.svg";
-  const alt =
-    visual === "knowledge-graph" ? copy.visualAria.knowledgeGraph(title) : copy.visualAria.qrTag(title);
-  const fallback = useTransform(() => 0);
-  const innerX = useTransform(progress ?? fallback, [0, 1], [36, -36]);
-
+function ProjectScreenshot({ screenshot }: { screenshot: Project["screenshot"] }) {
   return (
-    <div className="group relative h-full min-h-56 overflow-hidden rounded-[1.5rem] border border-line">
-      <motion.div style={{ x: innerX }} className="absolute inset-0 scale-[1.12]">
-        {/* eslint-disable-next-line @next/next/no-img-element -- static SVG illustration */}
-        <img src={src} alt={alt} className="h-full w-full object-cover" loading="lazy" />
-      </motion.div>
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-canvas/55 via-transparent to-transparent"
-      />
-      <p className="absolute bottom-4 left-4 rounded-full border border-ink/20 bg-canvas/60 px-3 py-1.5 font-mono text-[0.65rem] tracking-[0.18em] text-ink/90 uppercase backdrop-blur-md">
-        {visual === "knowledge-graph" ? copy.visualText.knowledge : copy.visualText.qrTag}
-      </p>
-    </div>
+    // eslint-disable-next-line @next/next/no-img-element -- static export, pre-sized asset
+    <img
+      {...screenshot}
+      alt={screenshot.alt}
+      loading="lazy"
+      className="h-auto w-full rounded-[1.5rem] border border-line"
+    />
   );
 }
 
@@ -75,7 +51,7 @@ function ProjectBody({
       <ul className={`mt-5 space-y-2.5 ${compact ? "text-[0.92rem]" : ""}`}>
         {project.details.map((detail) => (
           <li key={detail} className="flex gap-3 leading-relaxed">
-            <span aria-hidden="true" className="mt-[0.6rem] h-px w-5 shrink-0 bg-[#9b72cb]" />
+            <span aria-hidden="true" className="mt-[0.6rem] h-px w-5 shrink-0 bg-accent" />
             <span>{detail}</span>
           </li>
         ))}
@@ -89,7 +65,7 @@ function ProjectBody({
             href={project.liveUrl}
             target="_blank"
             rel="noreferrer"
-            className="glow-card inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-canvas transition-transform duration-200 hover:-translate-y-0.5"
+            className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-canvas transition-transform duration-200 hover:-translate-y-0.5"
           >
             {project.liveLabel ?? copy.visitProject}
             <ArrowUpRight className="size-4" aria-hidden="true" />
@@ -165,7 +141,7 @@ export function Projects({ locale }: { locale: Locale }) {
     return (
       <section id="projects" ref={sectionRef} className="border-y border-line bg-panel">
         <div className="mx-auto w-full max-w-7xl px-5 py-24 sm:px-8 sm:py-32 lg:px-12">
-          <SectionHeading index="04" eyebrow={copy.eyebrow} title={copy.title} />
+          <SectionHeading eyebrow={copy.eyebrow} title={copy.title} />
           <Reveal delay={0.15}>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
               {copy.intro}
@@ -175,12 +151,10 @@ export function Projects({ locale }: { locale: Locale }) {
             {projects[locale].map((project) => (
               <article
                 key={project.title}
-                className="glow-card overflow-hidden rounded-[2rem] border border-line bg-canvas/70 p-5 sm:p-8"
+                className="overflow-hidden rounded-[2rem] border border-line bg-canvas/70 p-5 sm:p-8"
               >
                 <Reveal>
-                  <div className="aspect-[4/3] sm:aspect-[16/9]">
-                    <ProjectVisual visual={project.visual} title={project.title} copy={copy} />
-                  </div>
+                  <ProjectScreenshot screenshot={project.screenshot} />
                 </Reveal>
                 <Reveal delay={0.1} className="pt-8">
                   <ProjectBody project={project} copy={copy} />
@@ -201,16 +175,6 @@ export function Projects({ locale }: { locale: Locale }) {
       style={{ height: "330vh" }}
     >
       <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden pt-20 pb-10">
-        {/* Ambient glow travelling opposite the track */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-[-20%] left-[35%] size-[34rem] rounded-full bg-[#d96570]/10 blur-[130px]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute right-[-8%] bottom-[-30%] size-[30rem] rounded-full bg-[#4285f4]/12 blur-[130px]"
-        />
-
         <motion.div
           ref={trackRef}
           style={{ x }}
@@ -218,7 +182,7 @@ export function Projects({ locale }: { locale: Locale }) {
         >
           {/* Intro panel */}
           <div className="flex w-[32vw] max-w-md shrink-0 flex-col justify-center">
-            <SectionHeading index="04" eyebrow={copy.eyebrow} title={copy.title} />
+            <SectionHeading eyebrow={copy.eyebrow} title={copy.title} />
             <p className="mt-6 text-lg leading-relaxed text-muted">{copy.intro}</p>
             <p className="mt-10 flex items-center gap-3 font-mono text-xs tracking-[0.22em] text-muted uppercase">
               Scroll
@@ -229,18 +193,11 @@ export function Projects({ locale }: { locale: Locale }) {
           {projects[locale].map((project, i) => (
             <article
               key={project.title}
-              className="glow-card grid w-[72vw] max-w-6xl shrink-0 grid-cols-2 items-center gap-10 rounded-[2.25rem] border border-line bg-canvas/80 p-8 backdrop-blur-md xl:p-10"
+              className="grid w-[72vw] max-w-6xl shrink-0 grid-cols-[1.2fr_1fr] items-center gap-10 rounded-[2.25rem] border border-line bg-canvas/80 p-8 backdrop-blur-md xl:p-10"
             >
-              <div className="h-[62vh] max-h-[34rem]">
-                <ProjectVisual
-                  visual={project.visual}
-                  title={project.title}
-                  copy={copy}
-                  progress={smooth}
-                />
-              </div>
+              <ProjectScreenshot screenshot={project.screenshot} />
               <div>
-                <p className="spectrum-text mb-4 font-mono text-sm font-semibold">
+                <p className="text-accent mb-4 font-mono text-sm font-semibold">
                   {String(i + 1).padStart(2, "0")} / {String(projects[locale].length).padStart(2, "0")}
                 </p>
                 <ProjectBody project={project} copy={copy} compact />
@@ -257,7 +214,7 @@ export function Projects({ locale }: { locale: Locale }) {
           <div className="relative h-px flex-1 bg-line">
             <motion.div
               aria-hidden="true"
-              className="spectrum-bg absolute inset-y-0 left-0 h-[2px] w-full origin-left -translate-y-px"
+              className="bg-accent absolute inset-y-0 left-0 h-[2px] w-full origin-left -translate-y-px"
               style={{ scaleX: smooth }}
             />
           </div>

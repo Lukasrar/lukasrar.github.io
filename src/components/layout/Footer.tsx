@@ -23,7 +23,7 @@ export function Footer({ locale }: { locale: Locale }) {
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-5 pt-14 pb-10 sm:px-8 md:flex-row md:items-end md:justify-between lg:px-12">
         <div>
           <p className="text-xl font-semibold tracking-tight">
-            Lukas Ribeiro<span className="spectrum-text">.</span>
+            Lukas Ribeiro<span className="text-accent">.</span>
           </p>
           <p className="mt-2 max-w-md text-sm leading-relaxed text-muted">
             {copy.tagline}
@@ -75,7 +75,6 @@ export function Footer({ locale }: { locale: Locale }) {
         >
           LUKAS RIBEIRO
         </motion.p>
-        <div className="spectrum-line absolute right-0 bottom-0 left-0 h-px opacity-60" />
       </div>
     </footer>
   );

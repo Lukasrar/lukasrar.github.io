@@ -8,7 +8,7 @@ import { dictionaries, resumeHref, type Locale } from "@/data/i18n";
 
 /**
  * Floating pill nav (Antigravity): hides scrolling down, returns scrolling
- * up, with a spectrum scroll-progress line and a sliding active indicator.
+ * up, with a scroll-progress line and a sliding active indicator.
  */
 export function Navbar({ locale }: { locale: Locale }) {
   const copy = dictionaries[locale].nav;
@@ -29,6 +29,7 @@ export function Navbar({ locale }: { locale: Locale }) {
     { label: copy.about, href: "#about" },
     { label: copy.experience, href: "#experience" },
     { label: copy.projects, href: "#projects" },
+    { label: copy.skills, href: "#skills" },
     { label: copy.contact, href: "#contact" },
   ];
 
@@ -85,10 +86,10 @@ export function Navbar({ locale }: { locale: Locale }) {
             className="text-base font-semibold tracking-tight whitespace-nowrap"
             onClick={() => setOpen(false)}
           >
-            Lukas Ribeiro<span className="spectrum-text">.</span>
+            Lukas Ribeiro<span className="text-accent">.</span>
           </a>
 
-          <ul className="hidden items-center gap-1 md:flex">
+          <ul className="hidden items-center gap-1 lg:flex">
             {navItems.map((item) => (
               <li key={item.href} className="relative">
                 <a
@@ -124,7 +125,7 @@ export function Navbar({ locale }: { locale: Locale }) {
             </li>
           </ul>
 
-          <div className="flex items-center gap-2 md:hidden">
+          <div className="flex items-center gap-2 lg:hidden">
             <LanguageToggle locale={locale} />
             <button
               type="button"
@@ -143,10 +144,10 @@ export function Navbar({ locale }: { locale: Locale }) {
           </div>
         </nav>
 
-        {/* Spectrum scroll progress */}
+        {/* Scroll progress */}
         <motion.div
           aria-hidden="true"
-          className="spectrum-bg absolute bottom-0 left-0 h-[2px] w-full origin-left"
+          className="bg-accent absolute bottom-0 left-0 h-[2px] w-full origin-left"
           style={{ scaleX: reduceMotion ? 0 : progress }}
         />
       </div>
@@ -154,7 +155,7 @@ export function Navbar({ locale }: { locale: Locale }) {
       {open && (
         <div
           id="mobile-menu"
-          className="mx-auto mt-2 w-full max-w-7xl rounded-3xl border border-line/80 bg-canvas/95 p-3 backdrop-blur-xl md:hidden"
+          className="mx-auto mt-2 w-full max-w-7xl rounded-3xl border border-line/80 bg-canvas/95 p-3 backdrop-blur-xl lg:hidden"
         >
           <ul className="space-y-1">
             {navItems.map((item, i) => (
@@ -169,9 +170,6 @@ export function Navbar({ locale }: { locale: Locale }) {
                   onClick={() => setOpen(false)}
                   className="flex items-baseline gap-3 rounded-2xl px-4 py-3 text-2xl font-medium tracking-tight hover:bg-ink/5"
                 >
-                  <span className="spectrum-text font-mono text-xs">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
                   {item.label}
                 </a>
               </motion.li>
